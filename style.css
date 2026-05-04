@@ -1,0 +1,98 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    height: 100vh;
+    background: linear-gradient(to top, #4facfe, #00f2fe);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: 0.5s;
+}
+
+/* 🌧️ Rain animation */
+body.rain{
+    background: linear-gradient(to top, #2c3e50, #4ca1af);
+}
+
+/* ☀️ Sunny */
+body.clear{
+    background: linear-gradient(to top, #fceabb, #f8b500);
+}
+
+/* ☁️ Cloudy */
+body.cloud{
+    background: linear-gradient(to top, #bdc3c7, #2c3e50);
+}
+
+h1{
+    margin-bottom: 10px;
+    color: white;
+}
+
+.container{
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 20px;
+    width: 350px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+#in{
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    margin-bottom: 10px;
+}
+
+.c{
+    text-align: center;
+}
+
+#temp{
+    font-size: 40px;
+    font-weight: bold;
+}
+
+#icon{
+    font-size: 40px;
+}
+
+.bottom{
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.bottom div{
+    background: rgba(255,255,255,0.2);
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* 🌧️ Rain drops */
+.rain-drop{
+    position: absolute;
+    width: 2px;
+    height: 15px;
+    background: white;
+    animation: fall linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform: translateY(100vh);
+    }
+}
